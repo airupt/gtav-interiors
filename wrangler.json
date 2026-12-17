@@ -1,0 +1,10 @@
+{
+  "name": "gtav-interiors",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    { "pattern": "gtav-interiors.airupt.dev", "custom_domain": true }
+  ]
+}

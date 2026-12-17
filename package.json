@@ -1,0 +1,30 @@
+{
+  "name": "gtav-interiors",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Every GTA V interior in 3D, with its rooms, entity sets and location.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "export": "dotnet run -c Release --project export -- raw",
+    "pack": "node pack.mjs raw data",
+    "stage": "node publish.mjs data stage",
+    "deploy": "vite build && wrangler deploy"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-s3": "^3.1192.0",
+    "gltfpack": "^1.3.0",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.4",
+    "wrangler": "^4.175.0"
+  },
+  "engines": {
+    "node": ">=22.19"
+  }
+}

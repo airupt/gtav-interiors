@@ -1,0 +1,180 @@
+:root {
+  --bg: #ffffff;
+  --side: #f6f7f9;
+  --fg: #1d232a;
+  --muted: #6b7682;
+  --line: #e1e5ea;
+  --accent: #2f6fdf;
+  --sel: #e3ecfc;
+  font: 14px/1.4 system-ui, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+
+html, body { margin: 0; height: 100%; }
+
+body { display: flex; overflow: hidden; }
+
+aside {
+  width: 340px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  background: var(--side);
+  border-right: 1px solid var(--line);
+}
+
+header { padding: 12px; display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid var(--line); }
+
+#q {
+  font: inherit;
+  font-size: 15px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--fg);
+  outline: none;
+}
+
+#q:focus { border-color: var(--accent); }
+
+#count { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+#list { flex: 1; overflow-y: auto; position: relative; }
+
+.spacer { position: relative; }
+
+.rows { position: absolute; inset: 0 0 auto; }
+
+.row {
+  display: flex;
+  width: 100%;
+  height: 32px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 13px ui-monospace, Consolas, monospace;
+  text-align: left;
+  cursor: pointer;
+}
+
+.row[hidden] { display: none; }
+
+.row:hover { background: #eceff3; }
+
+.row.on { background: var(--sel); color: var(--accent); }
+
+.row .name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.row .tris { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+
+main { flex: 1; position: relative; min-width: 0; }
+
+#view { position: absolute; inset: 0; }
+
+#view canvas { display: block; width: 100%; height: 100%; }
+
+#info {
+  width: 320px;
+  flex: none;
+  overflow-y: auto;
+  padding: 14px 16px 40px;
+  border-left: 1px solid var(--line);
+  background: var(--bg);
+}
+
+#info h1 { margin: 0 0 10px; font: 600 15px ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+
+#info .field { display: flex; gap: 10px; align-items: baseline; padding: 1px 0; }
+
+#info .label { width: 64px; flex: none; color: var(--muted); font-size: 12px; }
+
+#info button, #info .value {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 13px ui-monospace, Consolas, monospace;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+#info button { cursor: copy; }
+
+#info button:hover { color: var(--accent); }
+
+.group { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+
+.group summary { cursor: pointer; font-weight: 600; margin-bottom: 6px; }
+
+.group .n { color: var(--muted); font-weight: 400; font-size: 12px; font-variant-numeric: tabular-nums; }
+
+.item { display: flex; align-items: center; gap: 8px; padding: 3px 0; }
+
+.item .mono { flex: 1; min-width: 0; }
+
+.item.set { cursor: pointer; }
+
+.item.set input { margin: 0; accent-color: var(--accent); }
+
+.item.busy { opacity: 0.5; }
+
+.empty { margin: 0; color: var(--muted); font-size: 12px; }
+#status {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.88);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+#back { display: none; }
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  transform: translate(-50%, 20px);
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--fg);
+  color: var(--bg);
+  opacity: 0;
+  transition: 0.18s;
+  pointer-events: none;
+  font: 13px ui-monospace, Consolas, monospace;
+  z-index: 5;
+}
+
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 760px) {
+  aside { width: auto; border-right: 0; }
+  main { display: none; }
+  body.viewing aside { display: none; }
+  #back {
+    display: block;
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    z-index: 2;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--fg);
+    font: inherit;
+  }
+  body { flex-direction: column; }
+  #info { display: none; }
+  body.viewing #info { display: block; width: auto; height: 45%; border-left: 0; border-top: 1px solid var(--line); }
+  body.viewing main { display: block; flex: 1; }
+  aside { flex: 1; min-height: 0; }
+}
